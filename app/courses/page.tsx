@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
-import { Search, Filter, BookOpen, Hash, X, Calendar, Map as MapIcon, ExternalLink, ArrowRight } from 'lucide-react';
+import { Search, Filter, BookOpen, X, Calendar, Map as MapIcon, ExternalLink, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { allCourses } from '@/data/courses';
 import type { Course } from '@/data/types';
@@ -21,22 +21,17 @@ const levelColors: Record<string, string> = {
 };
 
 const levelKey = [
-    { label: 'Undergraduate', range: '100–400 & ISI', levels: ['100', '200', '300', '400', 'ISI'] },
-    { label: 'Graduate', range: '700 & PhD', levels: ['700', 'PhD'] },
+    { label: 'Undergraduate', range: '100–400' },
+    { label: 'Graduate', range: '700 & PhD' },
 ];
 
 // --- Components ---
 
-// Explains the card colors, since cards no longer carry an undergraduate/graduate label
+// Labels which course levels are undergraduate vs graduate, since cards don't carry that label
 const CourseLevelKey = () => (
     <dl aria-label="Course level key" className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
         {levelKey.map((group) => (
             <div key={group.label} className="flex items-center gap-2">
-                <span className="flex gap-0.5" aria-hidden="true">
-                    {group.levels.map((lvl) => (
-                        <span key={lvl} className={`h-3.5 w-3.5 rounded-sm ${levelColors[lvl]}`} />
-                    ))}
-                </span>
                 <dt className="font-bold text-slate-800">{group.label}</dt>
                 <dd>{group.range}</dd>
             </div>
@@ -388,9 +383,6 @@ function CoursesPageContent() {
                 {/* Results Header */}
                 <div className="mb-8 flex items-center justify-between">
                     <div className="flex items-center gap-2" aria-live="polite" aria-atomic="true" id="search-results-count">
-                        <div className="p-2 bg-white border border-slate-200 rounded-lg text-slate-600 shadow-sm">
-                            <Hash size={18} aria-hidden="true" />
-                        </div>
                         <span className="font-bold text-slate-700">
                             {filteredCourses.length}
                             <span className="font-normal text-slate-500 ml-1">courses available</span>
