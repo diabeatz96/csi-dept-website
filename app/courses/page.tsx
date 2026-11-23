@@ -8,21 +8,20 @@ import Link from 'next/link';
 import { allCourses } from '@/data/courses';
 import type { Course } from '@/data/types';
 
-// Hue steps from green to purple as the level rises (white text passes WCAG AA contrast on all)
+// Hue steps from green to indigo as the level rises (white text passes WCAG AA contrast on all)
 const levelColors: Record<string, string> = {
     "100": "bg-emerald-800",
     "200": "bg-teal-800",
     "300": "bg-cyan-800",
     "400": "bg-blue-800",
     "700": "bg-indigo-900",
-    "PhD": "bg-purple-900",
     // ISI is a separate subject track, so it stays neutral rather than joining the ladder
     "ISI": "bg-slate-700",
 };
 
 const levelKey = [
     { label: 'Undergraduate', range: '100–400' },
-    { label: 'Graduate', range: '700 & PhD' },
+    { label: 'Graduate', range: '700' },
 ];
 
 // --- Components ---
@@ -123,7 +122,7 @@ function CoursesPageContent() {
     // Reset subfilter only if the new main category doesn't contain the current subfilter
     // (Logic simplified: We now show all filters in "All", so resetting is less aggressive)
     useEffect(() => {
-        if (mainFilter === 'undergraduate' && ['700', 'PhD'].includes(subFilter)) setSubFilter('all');
+        if (mainFilter === 'undergraduate' && subFilter === '700') setSubFilter('all');
         if (mainFilter === 'graduate' && ['100', '200', '300', '400', 'ISI'].includes(subFilter)) setSubFilter('all');
     }, [mainFilter]);
 
@@ -137,11 +136,7 @@ function CoursesPageContent() {
             return false;
             }
             // 2. Sub Category
-            if (subFilter !== 'all') {
-                if (subFilter === 'ISI' && course.level !== 'ISI') return false;
-                if (subFilter === 'PhD' && course.level !== 'PhD') return false;
-                if (!['ISI', 'PhD'].includes(subFilter) && course.level !== subFilter) return false;
-            }
+            if (subFilter !== 'all' && course.level !== subFilter) return false;
 
             // 3. Search
             if (searchQuery) {
@@ -158,7 +153,7 @@ function CoursesPageContent() {
     // Determine visible sub-filters based on main selection
     const getSubFilters = () => {
         const undergradFilters = ['100', '200', '300', '400', 'ISI'];
-        const gradFilters = ['700', 'PhD'];
+        const gradFilters = ['700'];
 
         if (mainFilter === 'undergraduate') return undergradFilters;
         if (mainFilter === 'graduate') return gradFilters;
@@ -348,7 +343,7 @@ function CoursesPageContent() {
                                         {getSubFilters().map((lvl) => (
                                             <FilterPill
                                                 key={lvl}
-                                                label={lvl === 'ISI' ? 'ISI Courses' : lvl === 'PhD' ? 'PhD' : `${lvl} Level`}
+                                                label={lvl === 'ISI' ? 'ISI Courses' : `${lvl} Level`}
                                                 isActive={subFilter === lvl}
                                                 onClick={() => setSubFilter(lvl)}
                                             />

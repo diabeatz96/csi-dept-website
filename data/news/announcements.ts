@@ -27,7 +27,7 @@ export const newsData: Record<string, NewsItem[]> = {
       date: "January 2026",
       image: "/SPIE-Award-Web-Cover-SosAgaian.jpg",
       author: "Prof. Sos Agaian",
-      link: "https://csitoday.com/2026/01/csi-distinguished-professor-dr-sos-agaian-named-highly-ranked-scholar-by-scholargps/",
+      link: "https://csitoday.com/2026/01/distinguished-professor-dr-sos-agaian-named-recipient-of-prestigious-spie-technology-achievement-award/",
     },
     {
       id: "26-2",
@@ -36,7 +36,7 @@ export const newsData: Record<string, NewsItem[]> = {
       date: "January 2026",
       image: "/Scholar-GPS-SosAgain.jpg",
       author: "Prof. Sos Agaian",
-      link: "https://csitoday.com/2026/01/distinguished-professor-dr-sos-agaian-named-recipient-of-prestigious-spie-technology-achievement-award/",
+      link: "https://csitoday.com/2026/01/csi-distinguished-professor-dr-sos-agaian-named-highly-ranked-scholar-by-scholargps/",
     },
   ],
   "2024": [
@@ -291,4 +291,23 @@ export const getAllNews = (): NewsItem[] => {
 
 export const getFeaturedNews = (): NewsItem[] => {
   return getAllNews().filter((item) => item.link);
+};
+
+const MONTHS = [
+  "january", "february", "march", "april", "may", "june",
+  "july", "august", "september", "october", "november", "december",
+];
+
+// Turns "May 2024" or "2019" into a sortable number. A year with no month sorts
+// as January. Parsed by hand because new Date("May 2024") is not supported in every browser.
+const dateSortValue = (date: string): number => {
+  const [first, second] = date.trim().toLowerCase().split(/\s+/);
+  const month = second ? MONTHS.indexOf(first) : 0;
+  const year = Number(second ?? first);
+  return year * 12 + Math.max(month, 0);
+};
+
+// All news, newest first
+export const getNewsNewestFirst = (): NewsItem[] => {
+  return getAllNews().sort((a, b) => dateSortValue(b.date) - dateSortValue(a.date));
 };

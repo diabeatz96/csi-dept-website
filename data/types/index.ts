@@ -48,7 +48,7 @@ export interface AdjunctFaculty {
 // Course Types
 // ============================================
 
-export type CourseLevel = "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "ISI" | "PhD";
+export type CourseLevel = "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "ISI";
 export type CourseType = "undergraduate" | "graduate";
 
 export interface Course {

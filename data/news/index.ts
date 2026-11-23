@@ -6,6 +6,7 @@ export {
   getNewsByCategory,
   getAllNews,
   getFeaturedNews,
+  getNewsNewestFirst,
   type NewsItem,
   type NewsCategory,
 } from "./announcements";

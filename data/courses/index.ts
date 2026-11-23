@@ -15,7 +15,6 @@ export {
 // Re-export graduate courses
 export {
   level700Courses,
-  phdCourses,
   graduateCourses,
   getGraduateCoursesByLevel,
   searchGraduateCourses,

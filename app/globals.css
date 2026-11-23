@@ -43,6 +43,29 @@
   --radius-xl: calc(var(--radius) + 4px);
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  /* News slideshow: duration for slide-progress is set inline by the component */
+  --animate-slide-progress: slide-progress linear forwards;
+  --animate-ken-burns: ken-burns 9s ease-out forwards;
+
+  @keyframes slide-progress {
+    from {
+      width: 0%;
+    }
+
+    to {
+      width: 100%;
+    }
+  }
+
+  @keyframes ken-burns {
+    from {
+      transform: scale(1.06);
+    }
+
+    to {
+      transform: scale(1);
+    }
+  }
 
   @keyframes marquee {
     from {
