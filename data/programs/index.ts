@@ -3,10 +3,9 @@
 // Undergraduate programs
 export {
   undergraduatePrograms,
-  getProgramById,
-  getAbetAccreditedPrograms,
+  bsCsCareerMapHref,
   type UndergraduateProgram,
-  type ResourceLink,
+  type ProgramLink,
 } from "./undergraduate";
 
 // Undergraduate specializations (BS CS tracks)
@@ -14,17 +13,17 @@ export {
   undergradSpecializations,
   specializationsFlyerUrl,
   type UndergradSpecialization,
-  type SpecializationSequence,
-  type CourseStep,
-  type ElectiveOption,
+  type SpecializationCourse,
 } from "./specializations";
 
 // Minor programs
-export {
-  minorPrograms,
-  getMinorById,
-  type MinorProgram,
-} from "./minors";
+export { minorPrograms, type MinorProgram } from "./minors";
+
+// Transfer credit evaluation (top of the Undergraduate page)
+export { transferCredits } from "./transfer";
+
+// Honors, BS/MS double-counting, ABET
+export { honorsPolicy, doubleCountingPolicy, abetAccreditation } from "./policies";
 
 // Graduate programs
 export {

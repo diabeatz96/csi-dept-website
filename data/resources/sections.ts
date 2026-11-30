@@ -30,7 +30,8 @@ export const resourceSections: Record<ResourceSectionId, ResourceSection> = {
     id: "advising",
     eyebrow: "2 · Get Advised",
     title: "Advising & Registration",
-    description: "Meet with an advisor before you register each semester.",
+    description:
+      "Meet with an advisor before you register each semester. AAS Computer Technology, BS Computer Science and BS Computer Science-Mathematics students can find their assigned advisor on CUNYfirst.",
     tile: {
       label: "Get advised",
       subtitle: "Meet your advisor",

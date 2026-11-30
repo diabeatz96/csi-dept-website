@@ -216,4 +216,4 @@ export default function DepartmentNewsSection() {
 }
 
 const controlClass =
-  'flex size-12 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition hover:-translate-y-px hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white';
+  'flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition hover:-translate-y-px hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white';

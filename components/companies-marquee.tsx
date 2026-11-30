@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils"
 import { Marquee } from "@/components/ui/marquee"
-import { allIcons } from "./floating-icons"
+import { allIcons } from "./company-icons"
 
 
 const ReviewCard = ({
