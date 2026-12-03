@@ -19,13 +19,6 @@ export default function UndergraduatePage() {
         // Top padding clears the one-row navbar; the root layout adds more when it wraps
         <div className="bg-white pb-16 pt-28">
             <div className="mx-auto max-w-7xl px-6">
-                <header className="mb-10 max-w-3xl">
-                    
-                    <h1 className="mb-4 text-[clamp(36px,5vw,48px)] font-bold leading-[1.1] text-slate-900">
-                        Undergraduate Programs
-                    </h1>
-                </header>
-
                 <div className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
                     <SectionNav />
 

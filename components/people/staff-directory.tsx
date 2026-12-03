@@ -163,7 +163,7 @@ export default function DepartmentStaff() {
             icon={Briefcase}
           />
           <StaffSection
-            title="Technical Staff"
+            title="Technology Team"
             members={technicalStaff}
             icon={Wrench}
           />

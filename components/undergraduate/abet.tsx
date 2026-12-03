@@ -26,7 +26,7 @@ export default function Abet() {
         </address>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="flex max-w-3xl flex-col gap-8">
         <div id="objectives">
           <h3 className="mb-1 text-xl font-bold text-slate-900">Program Educational Objectives</h3>
           <p className="mb-3 text-base text-slate-700">{abetAccreditation.objectivesIntro}</p>

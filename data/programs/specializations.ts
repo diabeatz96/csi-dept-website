@@ -17,7 +17,6 @@ export const undergradSpecializations: UndergradSpecialization[] = [
   {
     id: "game-dev",
     title: "Game Development",
-    subtitle: "iPhone, Android, Unity3D",
     required: [
       { code: "CSC 227", title: "Introduction to Game Programming" },
       { code: "CSC 427", title: "Advanced Game Development" },
