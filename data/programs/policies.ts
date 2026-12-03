@@ -3,7 +3,7 @@
 export const honorsPolicy =
   "Students may graduate with honors in Computer Science. To receive honors, the student must have at least a 3.5 grade point average in courses taken in the major. The student must also complete an honors project by taking CSC 450, where the student works closely with a faculty member to define the project, carry out the research and investigation, and write the final report. The project must be approved by the department Chairperson. Students will receive credit through CSC 450 for their work on an honors project. CSC 450 cannot substitute for an elective course.";
 
-// Also shown on the Graduate page (components/double-counting-policy.tsx)
+// Shown on both the Undergraduate and Graduate pages (components/program-page/double-counting.tsx)
 export const doubleCountingPolicy = {
   title: "Computer Science Graduate Course Double-Counting Policy",
   flyerHref: "https://www.cs.csi.cuny.edu/content/BS_MS_Accelerated_Poster.pdf",

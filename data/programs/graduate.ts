@@ -1,117 +1,66 @@
-// Graduate Program Data
+// Graduate Program Data (text follows https://www.cs.csi.cuny.edu/graduate.html)
 
-export interface GraduateSpecializationCourse {
-  code: string;
-  title: string;
-  icon: string; // Icon name from lucide-react
-}
+import type { SpecializationCourse } from "./specializations";
+import type { ProgramLink } from "./undergraduate";
 
 export interface GraduateSpecialization {
-  id: string;
+  id: string; // Also the card's anchor on /graduate, which site search links to
   title: string;
-  subtitle: string;
-  icon: string; // Icon name from lucide-react
-  color: string;
-  description: string;
-  courses: GraduateSpecializationCourse[];
-}
-
-export const graduateSpecializations: GraduateSpecialization[] = [
-  {
-    id: "ai-data",
-    title: "Artificial Intelligence & Data Analytics",
-    subtitle: "Master intelligent systems and big data patterns.",
-    icon: "BrainCircuit",
-    color: "blue",
-    description:
-      "Focus on the theoretical and practical aspects of machine learning, computer vision, and advanced data processing.",
-    courses: [
-      { code: "CSC 706", title: "Computer Graphics", icon: "Layers" },
-      { code: "CSC 725", title: "Computer Vision", icon: "Sparkles" },
-      { code: "CSC 731", title: "AI & Knowledge Engineering", icon: "BrainCircuit" },
-      { code: "CSC 732", title: "Neural Networks & Pattern Rec", icon: "Network" },
-      { code: "CSC 733", title: "Natural Language Processing", icon: "Code2" },
-      { code: "CSC 735", title: "Machine Learning & Data Mining", icon: "Database" },
-      { code: "CSC 741", title: "Digital Image Processing", icon: "Layers" },
-      { code: "CSC 747", title: "Digital Signal Processing", icon: "Cpu" },
-      { code: "CSC 767", title: "Neural Networks & Deep Learning", icon: "BrainCircuit" },
-      { code: "CSC 769", title: "Graph-Based Analysis for Big Data", icon: "Network" },
-    ],
-  },
-  {
-    id: "cloud-se",
-    title: "Cloud Computing & Software Engineering",
-    subtitle: "Architect scalable, robust enterprise systems.",
-    icon: "Cloud",
-    color: "indigo",
-    description:
-      "Learn to design, develop, and deploy large-scale software systems on distributed cloud infrastructures.",
-    courses: [
-      { code: "CSC 710", title: "Software Engineering", icon: "Code2" },
-      { code: "CSC 714", title: "Software Systems Analysis", icon: "Layers" },
-      { code: "CSC 715", title: "Data Base Theory", icon: "Database" },
-      { code: "CSC 754", title: "Topics in System Simulation", icon: "Cpu" },
-      { code: "CSC 770", title: "Parallel Computing", icon: "Layers" },
-    ],
-  },
-  {
-    id: "cyber",
-    title: "Cybersecurity & Networks",
-    subtitle: "Defend infrastructure and secure communications.",
-    icon: "ShieldCheck",
-    color: "slate",
-    description:
-      "Study the protocols, encryption methods, and defensive strategies needed to protect modern networks.",
-    courses: [
-      { code: "CSC 747", title: "Digital Signal Processing", icon: "Cpu" },
-      { code: "CSC 756", title: "Network Security", icon: "Lock" },
-      { code: "CSC 762", title: "Fundamentals of Wireless Comm", icon: "Network" },
-      { code: "CSC 768", title: "Cryptography", icon: "ShieldCheck" },
-    ],
-  },
-];
-
-// MS Program Requirements
-export interface MSRequirement {
-  number: number;
-  description: string;
-  details?: string[];
+  courses: SpecializationCourse[];
 }
 
 export interface CoreCourse {
   code: string;
   title: string;
-  alternative?: {
-    code: string;
-    title: string;
-  };
+  alternative?: SpecializationCourse;
 }
 
-export const msProgramData = {
-  quickLinks: [
-    {
-      name: "Degree Requirements",
-      href: "https://csi-graduate.catalog.cuny.edu/programs/CSC-MS",
-    },
-    {
-      name: "Tuition",
-      href: "https://csi-graduate.catalog.cuny.edu/financial-aid-and-tuition/tuition-and-fees",
-    },
+export interface AdmissionRequirement {
+  text: string;
+  details?: string[];
+}
+
+export const graduateCatalogHref = "https://csi-graduate.catalog.cuny.edu/";
+
+// Contact details come from data/people/faculty.ts
+export const graduateAdvisorId = "xiaowen-zhang";
+
+export const msProgram = {
+  description: [
+    "The program is designed to provide advanced education in this rapidly evolving and challenging discipline. It serves those students who wish to increase their professional competence for business, industry, and research and development laboratories, as well as those students who wish to enter careers in research and teaching. Students may continue in doctoral programs in computer science including the City University program in which CSI participates.",
+    "All students are required to take 10 graduate courses (30 credits). These include three foundation courses, and seven additional Computer Science graduate courses. The three foundation courses cover theoretical computer science, advanced operating systems, computer architecture/parallel programming. Courses to meet the remaining requirements are chosen in consultation with a graduate program adviser to create a program that meets the needs of the individual student.",
+    "Any other registered CSI graduate course in computer science shall be counted as an elective for the purposes of fulfilling the MS in Computer Science degree requirements, with the following exceptions: those courses specifically identified as computing for teachers or other computer science teacher education courses or those courses identified as graduate proficiency courses.",
   ],
-  admissionRequirements: {
-    gpa: "3.0 out of 4.0",
-    degreeRequired: "Bachelor of Science degree in Computer Science or related area",
-    knowledgeAreas: [
-      "High-Level Programming Language(s), Data Structures, Software Design, Operating Systems",
-      "Digital Design, Computer Architecture",
-      "Discrete Mathematics, Calculus",
-      "Probability or Linear Algebra",
-    ],
-  },
+  links: [
+    { label: "Degree Requirements", href: "https://csi-graduate.catalog.cuny.edu/programs/CSC-MS" },
+    { label: "Tuition", href: "https://csi-graduate.catalog.cuny.edu/financial-aid-and-tuition/tuition-and-fees" },
+    { label: "Apply to MS Online", href: "https://www.csi.cuny.edu/admissions/graduate-admissions/graduate-applications" },
+    {
+      label: "International Applicants",
+      href: "https://www.csi.cuny.edu/admissions/graduate-admissions/international-applicants",
+    },
+  ] satisfies ProgramLink[],
+  admissionRequirements: [
+    {
+      text: "A Bachelor of Science degree in Computer Science or related area with a B average (3.0 out of 4.0) overall and in the major.",
+    },
+    { text: "Resume or CV" },
+    {
+      text: "Demonstrable knowledge of:",
+      details: [
+        "High-Level Programming Language(s), Data Structures, Software Design, Operating Systems",
+        "Digital Design, Computer Architecture",
+        "Discrete Mathematics, Calculus",
+        "Probability or Linear Algebra",
+      ],
+    },
+  ] satisfies AdmissionRequirement[],
+  admissionNotes: [
+    "Students who satisfy the requirements listed above will be admitted as matriculated graduate students.",
+    "Students transferring from other related majors will be permitted to remedy undergraduate course deficiencies as follows: students missing any of the listed subject(s) must take the corresponding undergraduate courses or take a challenge exam. No more than nine graduate credits may be completed before deficiencies have been remedied. Undergraduate courses taken to remove deficiencies must be in addition to the regular coursework for the MS degree.",
+  ],
   degreeRequirements: {
-    totalCredits: 30,
-    totalCourses: 10,
-    minimumGPA: 3.0,
+    summary: "A program of 10 courses (30 credits) with at least a 3.0 (B) average.",
     coreCourses: [
       { code: "CSC 716", title: "Advanced Operating Systems" },
       { code: "CSC 727", title: "Algorithms and Information Structures" },
@@ -125,23 +74,70 @@ export const msProgramData = {
         title: "Graduate Research Laboratory",
         alternative: { code: "CSC 799", title: "Thesis Research" },
       },
-    ],
-    electiveCount: 6,
+    ] satisfies CoreCourse[],
+    // The original page lists CSC 702 twice; it's listed once here
     excludedCourses: ["CSC 602", "CSC 702", "CSC 704"],
+    thesisNote:
+      "Exceptional students may be permitted to satisfy six credits of the total credit requirement with a master's thesis. For specialization one must take two courses from one area and complete a master's thesis or project.",
   },
-  foundationTopics: [
-    "Theoretical Computer Science",
-    "Advanced Operating Systems",
-    "Computer Architecture/Parallel Programming",
-  ],
 };
 
-// Helper functions
-export const getSpecializationById = (id: string): GraduateSpecialization | undefined => {
-  return graduateSpecializations.find((s) => s.id === id);
-};
+export const graduateSpecializationsIntro =
+  "Certain specialization areas within computer science are well represented by the department faculty research interests. Students interested in specializing in an area specified below are advised to select courses from the courses listed in that area. For additional CUNY Graduate Center courses in a specialization area, consult the graduate program coordinator.";
 
-export const getSpecializationCourses = (specId: string): GraduateSpecializationCourse[] => {
-  const spec = getSpecializationById(specId);
-  return spec?.courses || [];
+export const graduateSpecializations: GraduateSpecialization[] = [
+  {
+    id: "ai-data",
+    title: "Artificial Intelligence and Data Analytics",
+    courses: [
+      { code: "CSC 706", title: "Computer Graphics" },
+      { code: "CSC 725", title: "Computer Vision" },
+      { code: "CSC 731", title: "Artificial Intelligence and Knowledge Engineering" },
+      { code: "CSC 732", title: "Neural Networks and Pattern Recognition" },
+      { code: "CSC 733", title: "Natural Language Processing" },
+      { code: "CSC 735", title: "Machine Learning and Data Mining" },
+      { code: "CSC 741", title: "Digital Image Processing" },
+      { code: "CSC 747", title: "Digital Signal Processing" },
+      { code: "CSC 767", title: "Neural Networks and Deep Learning" },
+      { code: "CSC 769", title: "Graph-Based Analysis for Big Data in Social Networks" },
+    ],
+  },
+  {
+    id: "cloud-se",
+    title: "Cloud Computing and Software Engineering",
+    courses: [
+      { code: "CSC 710", title: "Software Engineering" },
+      { code: "CSC 714", title: "Software Systems Analysis and Design" },
+      { code: "CSC 715", title: "Data Base Theory" },
+      { code: "CSC 754", title: "Topics in System Simulation" },
+      { code: "CSC 770", title: "Parallel Computing" },
+    ],
+  },
+  {
+    id: "cyber",
+    title: "Cybersecurity and Networks",
+    courses: [
+      { code: "CSC 747", title: "Digital Signal Processing" },
+      { code: "CSC 756", title: "Network Security" },
+      { code: "CSC 762", title: "Fundamentals of Wireless Communications" },
+      { code: "CSC 768", title: "Cryptography" },
+    ],
+  },
+];
+
+// The original page's Graduate Center links are from its old site (and the applyyourself.com
+// application no longer exists), so these point to the Graduate Center's current pages
+export const phdProgram = {
+  description:
+    "The College participates in the CUNY Graduate School and University Center's Ph.D. program in Computer Science. Students wishing to specialize in the areas of artificial intelligence and data mining, multimedia and image processing, software engineering, management information systems, networks, telecommunication, or related areas may do much of their coursework and research at the College of Staten Island. Students are admitted to the program by the Graduate School and University Center 365 Fifth Avenue, New York, NY 10016, 212.817.7470; email: admissions@gc.cuny.edu; www.gc.cuny.edu, and are advised to contact the CSI Computer Science department.",
+  links: [
+    { label: "Apply to Ph.D. Online", href: "https://www.gc.cuny.edu/admissions-aid/how-apply" },
+    { label: "Graduate Center Ph.D. Program in Computer Science", href: "https://www.gc.cuny.edu/computer-science" },
+  ] satisfies ProgramLink[],
+  contact: {
+    address: ["The Graduate Center", "365 Fifth Avenue, Room 4319", "New York, NY 10016"],
+    phone: "(212) 817-8190",
+    fax: "(212) 817-1510",
+    email: "compsci@gc.cuny.edu",
+  },
 };

@@ -12,7 +12,7 @@ export default function DoubleCounting() {
     >
       <LinkRow links={[{ label: 'Open PDF Flyer', href: doubleCountingPolicy.flyerHref }]} />
       <div>
-        <h3 className="mb-3 text-xl font-bold text-slate-900">Criteria</h3>
+        <h3 className="mb-3 text-center text-xl font-bold text-slate-900">Criteria</h3>
         <ol className="max-w-3xl list-decimal space-y-2 pl-6 text-lg leading-relaxed text-slate-700 marker:font-bold marker:text-[#0369A1]">
           {doubleCountingPolicy.criteria.map((criterion) => (
             <li key={criterion}>{criterion}</li>

@@ -1,6 +1,6 @@
 import { bsCsCareerMapHref, honorsPolicy } from '@/data/programs';
 import ExternalLink from '@/components/resources/external-link';
-import { Subsection } from './section';
+import { Subsection } from '@/components/program-page/section';
 
 export default function HonorsAndMilestones() {
   return (

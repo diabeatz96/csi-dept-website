@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { minorPrograms } from '@/data/programs';
 import ExternalLink from '@/components/resources/external-link';
-import Section from './section';
+import Section from '@/components/program-page/section';
 
 export default function Minors() {
   return (

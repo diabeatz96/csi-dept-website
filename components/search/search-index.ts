@@ -1,7 +1,14 @@
 import Fuse from 'fuse.js';
 import { faculty, allStaff, emeritusFaculty, adjunctFaculty } from '@/data/people';
 import { allCourses } from '@/data/courses';
-import { undergraduatePrograms, undergradSpecializations, minorPrograms, graduateSpecializations } from '@/data/programs';
+import {
+  undergraduatePrograms,
+  undergradSpecializations,
+  minorPrograms,
+  graduateSpecializations,
+  msProgram,
+  phdProgram,
+} from '@/data/programs';
 import { facultyResearchAreas, studentResearchProjects } from '@/data/research';
 import { newsData } from '@/data/news';
 import {
@@ -173,13 +180,37 @@ export function buildSearchIndex(): SearchableItem[] {
     });
   });
 
+  // === PROGRAMS: Graduate ===
+  items.push(
+    {
+      id: 'program-ms-computer-science',
+      title: 'MS in Computer Science',
+      subtitle: "Master's Degree",
+      description: msProgram.description[0],
+      category: 'programs',
+      href: '/graduate#ms-computer-science',
+      iconName: 'GraduationCap',
+      keywords: ['graduate', 'master', 'MS', 'M.S.', 'degree', 'admission'],
+    },
+    {
+      id: 'program-phd-computer-science',
+      title: 'Ph.D. in Computer Science',
+      subtitle: 'Doctoral Degree',
+      description: phdProgram.description,
+      category: 'programs',
+      href: '/graduate#phd-computer-science',
+      iconName: 'GraduationCap',
+      keywords: ['graduate', 'doctoral', 'PhD', 'Graduate Center', 'degree'],
+    }
+  );
+
   // === PROGRAMS: MS Specializations ===
   graduateSpecializations.forEach(spec => {
     items.push({
       id: `ms-${spec.id}`,
       title: spec.title,
       subtitle: 'MS Specialization',
-      description: spec.description,
+      description: spec.courses.map((course) => `${course.code} ${course.title}`).join(', '),
       category: 'programs',
       href: '/graduate#' + spec.id,
       iconName: 'GraduationCap',

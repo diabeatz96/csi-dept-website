@@ -1,7 +1,7 @@
 import { abetAccreditation } from '@/data/programs';
 import ExternalLink from '@/components/resources/external-link';
-import LinkRow from './link-row';
-import Section from './section';
+import LinkRow from '@/components/program-page/link-row';
+import Section from '@/components/program-page/section';
 
 const listClass =
   'list-decimal space-y-2 pl-6 text-base leading-relaxed text-slate-700 marker:font-bold marker:text-[#0369A1]';
@@ -17,7 +17,7 @@ export default function Abet() {
           </ExternalLink>
           .
         </p>
-        <address className="text-base not-italic leading-relaxed text-slate-600">
+        <address className="text-center text-base not-italic leading-relaxed text-slate-600">
           {abetAccreditation.address.map((line) => (
             <span key={line} className="block">
               {line}
@@ -28,7 +28,7 @@ export default function Abet() {
 
       <div className="flex max-w-3xl flex-col gap-8">
         <div id="objectives">
-          <h3 className="mb-1 text-xl font-bold text-slate-900">Program Educational Objectives</h3>
+          <h3 className="mb-1 text-center text-xl font-bold text-slate-900">Program Educational Objectives</h3>
           <p className="mb-3 text-base text-slate-700">{abetAccreditation.objectivesIntro}</p>
           <ol className={listClass}>
             {abetAccreditation.objectives.map((objective) => (
@@ -37,7 +37,7 @@ export default function Abet() {
           </ol>
         </div>
         <div id="outcomes">
-          <h3 className="mb-3 text-xl font-bold text-slate-900">Student Outcomes</h3>
+          <h3 className="mb-3 text-center text-xl font-bold text-slate-900">Student Outcomes</h3>
           <ol className={listClass}>
             {abetAccreditation.outcomes.map((outcome) => (
               <li key={outcome}>{outcome}</li>

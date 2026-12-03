@@ -1,27 +1,15 @@
 import Link from 'next/link';
 
-// Page contents, in page order. Ids match the section anchors.
-const sections = [
-  { id: 'aas-computer-technology', label: 'AAS in Computer Technology' },
-  {
-    id: 'bs-computer-science',
-    label: 'BS in Computer Science',
-    children: [
-      { id: 'specializations', label: 'Specializations' },
-      { id: 'honors', label: 'Graduate with Honors' },
-      { id: 'career-milestones', label: 'Career Milestones' },
-    ],
-  },
-  { id: 'bs-cs-math', label: 'BS in CS-Mathematics' },
-  { id: 'bs-isi', label: 'BS in Information Systems & Informatics' },
-  { id: 'minors', label: 'Minors' },
-  { id: 'double-counting-policy', label: 'BS/MS Double-Counting' },
-  { id: 'abet', label: 'ABET Accreditation' },
-];
+// One entry per section, in page order. Ids match the section anchors; children are subsections.
+export interface NavSection {
+  id: string;
+  label: string;
+  children?: { id: string; label: string }[];
+}
 
 // One nav, two layouts: a wrapping row of chips on small screens,
-// a sticky sidebar list (with BS CS sub-items) from lg up
-export default function SectionNav() {
+// a sticky sidebar list (with sub-items) from lg up
+export default function SectionNav({ sections }: { sections: NavSection[] }) {
   return (
     <nav
       aria-label="On this page"

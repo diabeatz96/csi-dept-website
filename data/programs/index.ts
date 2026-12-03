@@ -27,12 +27,13 @@ export { honorsPolicy, doubleCountingPolicy, abetAccreditation } from "./policie
 
 // Graduate programs
 export {
+  graduateCatalogHref,
+  graduateAdvisorId,
+  msProgram,
+  graduateSpecializationsIntro,
   graduateSpecializations,
-  msProgramData,
-  getSpecializationById,
-  getSpecializationCourses,
+  phdProgram,
   type GraduateSpecialization,
-  type GraduateSpecializationCourse,
-  type MSRequirement,
   type CoreCourse,
+  type AdmissionRequirement,
 } from "./graduate";
