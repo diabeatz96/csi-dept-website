@@ -28,11 +28,11 @@ export const csAdvisor: ResourceAdvisor = {
   image: "/faculty-headshot/kristi.jpeg",
 };
 
-// Add `href` once the help desk URL is known; the button stays hidden until then
 export const helpDesk: ResourceItem = {
   id: "student-technology-help-desk",
   title: "Need Technical Assistance?",
   description: "The Student Technology Help Desk is available 24/7.",
+  href: "https://www.csi.cuny.edu/online-resources/office-information-technology-services/help-and-support",
   iconName: "Monitor",
   ctaLabel: "Contact Help Desk",
 };

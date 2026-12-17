@@ -3,10 +3,9 @@
 // Undergraduate programs
 export {
   undergraduatePrograms,
-  getProgramById,
-  getAbetAccreditedPrograms,
+  bsCsCareerMapHref,
   type UndergraduateProgram,
-  type ResourceLink,
+  type ProgramLink,
 } from "./undergraduate";
 
 // Undergraduate specializations (BS CS tracks)
@@ -14,26 +13,24 @@ export {
   undergradSpecializations,
   specializationsFlyerUrl,
   type UndergradSpecialization,
-  type SpecializationSequence,
-  type CourseStep,
-  type ElectiveOption,
+  type SpecializationCourse,
 } from "./specializations";
 
 // Minor programs
-export {
-  minorPrograms,
-  getMinorById,
-  type MinorProgram,
-} from "./minors";
+export { minorPrograms, type MinorProgram } from "./minors";
+
+// Honors, BS/MS double-counting, ABET
+export { honorsPolicy, honorsHighlights, doubleCountingPolicy, abetAccreditation } from "./policies";
 
 // Graduate programs
 export {
+  graduateCatalogHref,
+  graduateAdvisorId,
+  msProgram,
+  graduateSpecializationsIntro,
   graduateSpecializations,
-  msProgramData,
-  getSpecializationById,
-  getSpecializationCourses,
+  phdProgram,
   type GraduateSpecialization,
-  type GraduateSpecializationCourse,
-  type MSRequirement,
   type CoreCourse,
+  type AdmissionRequirement,
 } from "./graduate";

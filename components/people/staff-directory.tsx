@@ -134,15 +134,15 @@ export default function DepartmentStaff() {
           className="text-center max-w-3xl mx-auto mb-20"
         >
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-4">
-            Department Faculty & Staff
+            Department Staff
           </h2>
-          <p className="text-lg text-slate-600">
+          {/* <p className="text-lg text-slate-600">
             Our emeritus and adjunct faculty, and the dedicated team supporting the department&apos;s academic and operational excellence.
-          </p>
+          </p> */}
         </motion.div>
 
         {/* Emeritus & Adjuncts Lists */}
-        <div className="border-b border-slate-100 mb-5">
+        {/* <div className="border-b border-slate-100 mb-5">
           <NameListSection
             title="Emeritus Faculty"
             names={emeritusFacultyNames}
@@ -153,7 +153,7 @@ export default function DepartmentStaff() {
             names={adjunctFacultyNames}
             icon={Users}
           />
-        </div>
+        </div> */}
 
         {/* Staff Cards Sections */}
         <div className="space-y-20">
@@ -163,7 +163,7 @@ export default function DepartmentStaff() {
             icon={Briefcase}
           />
           <StaffSection
-            title="Technical Staff"
+            title="Technology Team"
             members={technicalStaff}
             icon={Wrench}
           />

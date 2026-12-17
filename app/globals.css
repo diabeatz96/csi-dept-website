@@ -43,6 +43,29 @@
   --radius-xl: calc(var(--radius) + 4px);
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  /* News slideshow: duration for slide-progress is set inline by the component */
+  --animate-slide-progress: slide-progress linear forwards;
+  --animate-ken-burns: ken-burns 9s ease-out forwards;
+
+  @keyframes slide-progress {
+    from {
+      width: 0%;
+    }
+
+    to {
+      width: 100%;
+    }
+  }
+
+  @keyframes ken-burns {
+    from {
+      transform: scale(1.06);
+    }
+
+    to {
+      transform: scale(1);
+    }
+  }
 
   @keyframes marquee {
     from {
@@ -94,6 +117,12 @@
 .animation-delay-4000 {
   animation-delay: 4s;
 }
+
+/* Estimated height of the fixed navbar before JavaScript measures the real value
+   (see components/navbar-edu.tsx). Avoids a jump on first paint. */
+:root { --nav-h: 148px; }
+@media (min-width: 1024px) { :root { --nav-h: 106px; } }
+@media (min-width: 1280px) { :root { --nav-h: 64px; } }
 
 :root {
   --radius: 0.625rem;

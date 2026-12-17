@@ -48,7 +48,7 @@ export interface AdjunctFaculty {
 // Course Types
 // ============================================
 
-export type CourseLevel = "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "ISI" | "PhD";
+export type CourseLevel = "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "ISI";
 export type CourseType = "undergraduate" | "graduate";
 
 export interface Course {
@@ -130,21 +130,6 @@ export interface NewsItem {
   image?: string;
   link?: string;
   featured?: boolean;
-}
-
-// Student Spotlight Types
-// ============================================
-
-export interface StudentSpotlight {
-  id: string;
-  title: string;
-  studentName?: string;
-  description: string;
-  date: string;
-  category: string;
-  image?: string;
-  featured?: boolean;
-  icon?: string; // Icon name from lucide-react
 }
 
 // Career Milestone Types

@@ -30,23 +30,8 @@ export const level700Courses: Course[] = [
   { code: "CSC 770", title: "Parallel Computing", level: "700", type: "graduate", href: "https://csi-graduate.catalog.cuny.edu/courses/0628111" },
 ];
 
-// PhD Level Courses
-export const phdCourses: Course[] = [
-  { code: "DS 801", title: "Big Data Analytics", level: "PhD", type: "graduate", href: "#" },
-  { code: "DS 802", title: "Data Mining & Visualization", level: "PhD", type: "graduate", href: "#" },
-  { code: "ML 810", title: "Machine Learning in Quant Finance", level: "PhD", type: "graduate", href: "#" },
-  { code: "ML 815", title: "Graphical Models & Optimization", level: "PhD", type: "graduate", href: "#" },
-  { code: "TH 820", title: "Advanced Data Structures", level: "PhD", type: "graduate", href: "#" },
-  { code: "TH 825", title: "Combinatorial Algorithms", level: "PhD", type: "graduate", href: "#" },
-  { code: "CP 830", title: "Parallel Scientific Computing", level: "PhD", type: "graduate", href: "#" },
-  { code: "NLP 840", title: "Natural Language Processing", level: "PhD", type: "graduate", href: "#" },
-  { code: "NLP 845", title: "Web Information Retrieval", level: "PhD", type: "graduate", href: "#" },
-  { code: "VIS 850", title: "Computer Vision & 3D Photo", level: "PhD", type: "graduate", href: "#" },
-  { code: "SOC 860", title: "Social Network Analysis", level: "PhD", type: "graduate", href: "#" },
-];
-
 // All graduate courses combined
-export const graduateCourses: Course[] = [...level700Courses, ...phdCourses];
+export const graduateCourses: Course[] = [...level700Courses];
 
 // Helper functions
 export const getGraduateCoursesByLevel = (level: string): Course[] => {

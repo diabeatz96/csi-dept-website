@@ -1,7 +1,7 @@
 import type { FacultyMember } from "../types";
-import { sortByTitleThenName } from "./sort";
+import { sortByLastName } from "./sort";
 
-export const faculty: FacultyMember[] = sortByTitleThenName([
+export const faculty: FacultyMember[] = sortByLastName([
   {
     id: "shuqun-zhang",
     name: "Shuqun Zhang",

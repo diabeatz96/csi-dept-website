@@ -16,6 +16,14 @@ export {
 
 export { csAdvisor, helpDesk } from "./contacts";
 
+export {
+  alumniIntro,
+  alumniStories,
+  alumniKeepInTouch,
+  alumniPassItOn,
+  alumniNetwork,
+} from "./alumni";
+
 export type {
   ResourceSectionId,
   ResourcesIntro,
@@ -28,4 +36,8 @@ export type {
   TutoringLab,
   ResourceContact,
   ResourceAdvisor,
+  AlumniIntro,
+  AlumniKeepInTouch,
+  AlumniPassItOn,
+  AlumniNetwork,
 } from "./types";

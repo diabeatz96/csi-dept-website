@@ -1,10 +1,16 @@
 import Fuse from 'fuse.js';
 import { faculty, allStaff, emeritusFaculty, adjunctFaculty } from '@/data/people';
 import { allCourses } from '@/data/courses';
-import { undergraduatePrograms, undergradSpecializations, minorPrograms, graduateSpecializations } from '@/data/programs';
+import {
+  undergraduatePrograms,
+  undergradSpecializations,
+  minorPrograms,
+  graduateSpecializations,
+  msProgram,
+  phdProgram,
+} from '@/data/programs';
 import { facultyResearchAreas, studentResearchProjects } from '@/data/research';
 import { newsData } from '@/data/news';
-import { studentSpotlights } from '@/data/spotlights';
 import {
   resourceSections,
   degreeLinks,
@@ -14,6 +20,7 @@ import {
   featuredCareerLinks,
   careerLinks,
   clubs,
+  alumniIntro,
   campusLinks,
   helpDesk,
 } from '@/data/resources';
@@ -152,7 +159,7 @@ export function buildSearchIndex(): SearchableItem[] {
       id: `spec-${spec.id}`,
       title: spec.title,
       subtitle: 'BS CS Specialization',
-      description: spec.description,
+      description: [...spec.required, ...spec.oneOf].map((course) => `${course.code} ${course.title}`).join(', '),
       category: 'programs',
       href: '/undergraduate#specializations',
       iconName: 'Award',
@@ -166,7 +173,7 @@ export function buildSearchIndex(): SearchableItem[] {
       id: `minor-${minor.id}`,
       title: minor.title,
       subtitle: 'Minor Program',
-      description: minor.description,
+      description: minor.note,
       category: 'programs',
       href: '/undergraduate#minors',
       iconName: 'FileText',
@@ -174,13 +181,37 @@ export function buildSearchIndex(): SearchableItem[] {
     });
   });
 
+  // === PROGRAMS: Graduate ===
+  items.push(
+    {
+      id: 'program-ms-computer-science',
+      title: 'MS in Computer Science',
+      subtitle: "Master's Degree",
+      description: msProgram.description[0],
+      category: 'programs',
+      href: '/graduate#ms-computer-science',
+      iconName: 'GraduationCap',
+      keywords: ['graduate', 'master', 'MS', 'M.S.', 'degree', 'admission'],
+    },
+    {
+      id: 'program-phd-computer-science',
+      title: 'Ph.D. in Computer Science',
+      subtitle: 'Doctoral Degree',
+      description: phdProgram.description,
+      category: 'programs',
+      href: '/graduate#phd-computer-science',
+      iconName: 'GraduationCap',
+      keywords: ['graduate', 'doctoral', 'PhD', 'Graduate Center', 'degree'],
+    }
+  );
+
   // === PROGRAMS: MS Specializations ===
   graduateSpecializations.forEach(spec => {
     items.push({
       id: `ms-${spec.id}`,
       title: spec.title,
       subtitle: 'MS Specialization',
-      description: spec.description,
+      description: spec.courses.map((course) => `${course.code} ${course.title}`).join(', '),
       category: 'programs',
       href: '/graduate#' + spec.id,
       iconName: 'GraduationCap',
@@ -198,7 +229,7 @@ export function buildSearchIndex(): SearchableItem[] {
       category: 'research',
       href: '/research#faculty-research',
       iconName: 'Microscope',
-      keywords: [research.category, research.name],
+      keywords: [research.name],
     });
   });
 
@@ -230,20 +261,6 @@ export function buildSearchIndex(): SearchableItem[] {
     });
   });
 
-  // === SPOTLIGHTS ===
-  studentSpotlights.forEach(spotlight => {
-    items.push({
-      id: `spotlight-${spotlight.id}`,
-      title: spotlight.title,
-      subtitle: `${spotlight.category} - ${spotlight.date}`,
-      description: spotlight.description,
-      category: 'news',
-      href: '/resources#student-spotlights',
-      iconName: 'Star',
-      keywords: [spotlight.category, spotlight.date],
-    });
-  });
-
   // === RESOURCES: Sections ===
   Object.values(resourceSections).forEach(section => {
     items.push({
@@ -256,6 +273,18 @@ export function buildSearchIndex(): SearchableItem[] {
       iconName: section.tile.iconName,
       keywords: ['resource', 'student', 'support'],
     });
+  });
+
+  // === RESOURCES: Alumni card (opens a modal at the top of the page) ===
+  items.push({
+    id: 'resource-alumni',
+    title: alumniIntro.title,
+    subtitle: 'Resources',
+    description: alumniIntro.description,
+    category: 'resources',
+    href: '/resources#alumni',
+    iconName: 'GraduationCap',
+    keywords: ['alumni', 'graduates', 'mentor', 'volunteer', 'donate', 'giving', 'linkedin', 'contact form'],
   });
 
   // === RESOURCES: Individual Links ===

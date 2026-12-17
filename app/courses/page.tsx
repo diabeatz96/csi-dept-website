@@ -3,69 +3,72 @@
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
-import { Search, Filter, BookOpen, Hash, X, Calendar, FileText, ExternalLink, ArrowRight } from 'lucide-react';
+import { Search, Filter, BookOpen, X, Calendar, Map as MapIcon, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { allCourses } from '@/data/courses';
 import type { Course } from '@/data/types';
+import ExternalLink from '@/components/resources/external-link';
+
+// Links shown in the banner at the top of the page
+const courseResources = [
+    {
+        title: 'Computer Science Course Schedule',
+        description: 'Search for current semester courses across CUNY using Global Search Tool',
+        href: 'https://globalsearch.cuny.edu/CFGlobalSearchTool/search.jsp',
+        icon: Calendar,
+    },
+    {
+        title: 'Sample Degree Milestone Map',
+        description: 'A sample roadmap for Computer Science students at CSI',
+        href: 'https://csi-cs-department.gitbook.io/cs-internship-handbook/college-of-staten-island-computer-science-department/college-of-staten-island-computer-science-department',
+        icon: MapIcon,
+    },
+];
+
+// Muted pastels, one per level, each with a slightly darker border of the same hue
+// (cards use dark text, which passes WCAG AA contrast on all of these)
+const levelColors: Record<string, string> = {
+    "100": "bg-[#F2EADB] border-[#E2D4BA]", // sand
+    "200": "bg-[#E4EBDF] border-[#CBD8C2]", // sage
+    "300": "bg-[#E1E9F0] border-[#C7D5E2]", // mist blue
+    "400": "bg-[#E8E4EF] border-[#D2CBDF]", // lavender grey
+    "700": "bg-[#F0E2E2] border-[#DEC6C6]", // dusty rose
+    // ISI is a separate subject track, so it stays neutral rather than joining the ladder
+    "ISI": "bg-[#ECEBE9] border-[#D6D3D1]", // warm grey
+};
+
+const levelKey = [
+    { label: 'Undergraduate', range: '100–400' },
+    { label: 'Graduate', range: '700' },
+];
 
 // --- Components ---
 
+// Labels which course levels are undergraduate vs graduate, since cards don't carry that label
+const CourseLevelKey = () => (
+    <dl aria-label="Course level key" className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
+        {levelKey.map((group) => (
+            <div key={group.label} className="flex items-center gap-2">
+                <dt className="font-bold text-slate-800">{group.label}</dt>
+                <dd>{group.range}</dd>
+            </div>
+        ))}
+    </dl>
+);
+
 const CourseCard = ({ course, isProjectMode }: { course: Course, isProjectMode: boolean }) => {
-    
+
     const targetLink = (isProjectMode && course.projectHref) ? course.projectHref : course.href;
 
-    const getGradient = () => {
-        if (course.level === "PhD") return "from-purple-900 to-slate-900";
-        if (course.type === "graduate") return "from-slate-800 to-slate-950";
-        if (course.level === "ISI") return "from-teal-900 to-slate-900";
-        return "from-blue-900 to-slate-900";
-    };
-
-    const CardContent = (
-        <>
-            {/* Card Container */}
-            <div className={`relative aspect-video rounded-xl overflow-hidden shadow-md border border-slate-200/60 group-hover:shadow-2xl group-hover:border-blue-500/30 transition-all duration-300`}>
-                <div className={`absolute inset-0 bg-gradient-to-br ${getGradient()} opacity-95 transition-opacity duration-500`}></div>
-                <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] mix-blend-overlay"></div>
-
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-4 z-10 text-center">
-                    <div className="flex flex-col items-center">
-                        <span className="text-lg font-medium text-blue-200/80 tracking-widest uppercase mb-1">
-                            {course.code.split(" ")[0]}
-                        </span>
-                        <span className="text-4xl md:text-5xl font-black text-white tracking-tighter leading-none group-hover:scale-105 transition-transform duration-300 drop-shadow-lg">
-                            {course.code.split(" ")[1]}
-                        </span>
-                    </div>
-
-                    <div className="mt-4 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-[10px] font-bold text-white uppercase tracking-widest shadow-sm group-hover:bg-white/20 transition-colors">
-                        {course.level === 'ISI' ? 'Information Systems' : course.level === 'PhD' ? 'Doctoral' : `${course.level} Level`}
-                    </div>
-                </div>
-
-                <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform"></div>
-            </div>
-
-            {/* Title Under Card */}
-            <div className="mt-4 px-1 flex flex-col flex-grow">
-                <h4 className="font-bold text-slate-800 text-sm leading-snug group-hover:text-blue-700 transition-colors line-clamp-2">
-                    {course.title}
-                </h4>
-                
-                <div className="flex items-center justify-between mt-auto pt-2">
-                    <div className="flex items-center gap-2">
-                        <div className={`w-1.5 h-1.5 rounded-full ${course.type === 'graduate' ? 'bg-purple-500' : 'bg-blue-500'}`}></div>
-                        <p className="text-xs text-slate-500 font-medium capitalize">
-                            {course.type}
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </>
-    );
+    const getColor = () => levelColors[course.level] ?? "bg-slate-100 border-slate-200";
 
     return (
-        <Link href={targetLink} target="_blank" rel="noopener noreferrer">
+        <Link
+            href={targetLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block h-full rounded-xl focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+        >
             <motion.div
                 layout
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -73,9 +76,17 @@ const CourseCard = ({ course, isProjectMode }: { course: Course, isProjectMode: 
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
                 whileHover={{ y: -8, transition: { duration: 0.2 } }}
-                className="group flex flex-col h-full cursor-pointer"
+                className={`group flex h-full min-h-44 cursor-pointer flex-col items-center gap-2 rounded-xl border p-5 text-center shadow-sm transition-shadow duration-300 hover:shadow-lg ${getColor()}`}
             >
-                {CardContent}
+                {/* Line 1: course number */}
+                <span className="text-3xl font-extrabold tracking-wide text-slate-900">
+                    {course.code}
+                </span>
+
+                {/* Middle: course title */}
+                <h4 className="my-auto text-lg font-semibold leading-snug text-slate-700">
+                    {course.title}
+                </h4>
             </motion.div>
         </Link>
     );
@@ -129,7 +140,7 @@ function CoursesPageContent() {
     // Reset subfilter only if the new main category doesn't contain the current subfilter
     // (Logic simplified: We now show all filters in "All", so resetting is less aggressive)
     useEffect(() => {
-        if (mainFilter === 'undergraduate' && ['700', 'PhD'].includes(subFilter)) setSubFilter('all');
+        if (mainFilter === 'undergraduate' && subFilter === '700') setSubFilter('all');
         if (mainFilter === 'graduate' && ['100', '200', '300', '400', 'ISI'].includes(subFilter)) setSubFilter('all');
     }, [mainFilter]);
 
@@ -143,11 +154,7 @@ function CoursesPageContent() {
             return false;
             }
             // 2. Sub Category
-            if (subFilter !== 'all') {
-                if (subFilter === 'ISI' && course.level !== 'ISI') return false;
-                if (subFilter === 'PhD' && course.level !== 'PhD') return false;
-                if (!['ISI', 'PhD'].includes(subFilter) && course.level !== subFilter) return false;
-            }
+            if (subFilter !== 'all' && course.level !== subFilter) return false;
 
             // 3. Search
             if (searchQuery) {
@@ -164,7 +171,7 @@ function CoursesPageContent() {
     // Determine visible sub-filters based on main selection
     const getSubFilters = () => {
         const undergradFilters = ['100', '200', '300', '400', 'ISI'];
-        const gradFilters = ['700', 'PhD'];
+        const gradFilters = ['700'];
 
         if (mainFilter === 'undergraduate') return undergradFilters;
         if (mainFilter === 'graduate') return gradFilters;
@@ -178,101 +185,48 @@ function CoursesPageContent() {
             {/* Visually hidden H1 for accessibility */}
             <h1 className="sr-only">Computer Science Course Catalog - CSI</h1>
 
-            {/* --- Quick Links Section --- */}
-            <section className="bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-700 text-white pb-8 md:pb-12 pt-18">
-                <div className="max-w-[1600px] mx-auto px-6">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="max-w-7xl mx-auto"
+            {/* --- Course Resources: compact banner in the CSI logo blue (dark text, since white fails contrast on it) --- */}
+            <section aria-labelledby="course-resources-heading" className="bg-[#8AC2EB] pb-6 pt-24">
+                <div className="mx-auto max-w-7xl px-6">
+                    <h2
+                        id="course-resources-heading"
+                        className="mb-4 flex items-center justify-center gap-2 text-xl font-bold text-slate-900 md:text-2xl"
                     >
-                        <div className="flex items-center gap-3 mb-8 justify-center md:justify-start">
-                            <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                                <BookOpen size={24} aria-hidden="true" />
-                            </div>
-                            <h2 className="text-2xl md:text-3xl font-bold">Course Resources</h2>
-                        </div>
+                        <BookOpen size={22} aria-hidden="true" />
+                        Course Resources
+                    </h2>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {/* CS Class Schedule Link */}
-                            <motion.a
-                                href="https://globalsearch.cuny.edu/CFGlobalSearchTool/search.jsp"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Computer Science Course Schedule (opens in new tab)"
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.5, delay: 0.2 }}
-                                whileHover={{ scale: 1.02, y: -4 }}
-                                whileTap={{ scale: 0.98 }}
-                                className="group relative bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/20 hover:border-white/30 transition-all duration-300 overflow-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700"
-                            >
-                                {/* Background gradient on hover */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-                                <div className="relative z-10 flex items-start gap-4">
-                                    <div className="p-3 bg-white/20 rounded-xl group-hover:bg-white/30 transition-colors shrink-0">
-                                        <Calendar size={24} className="text-white" aria-hidden="true" />
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <h3 className="font-bold text-xl mb-2 group-hover:text-blue-100 transition-colors">
-                                            Computer Science Course Schedule
-                                        </h3>
-                                        <p className="text-lg text-blue-100 mb-3">
-                                            Search for courses across CUNY using Global Search Tool
-                                        </p>
-                                        <div className="flex items-center gap-2 text-large font-medium text-white/90 group-hover:text-white transition-colors">
-                                            <span>View Schedule</span>
-                                            <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                                        </div>
-                                    </div>
-                                    <ArrowRight size={20} className="text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" aria-hidden="true" />
-                                </div>
-                            </motion.a>
-
-                            {/* Overtally Policy Link */}
-                            <motion.a
-                                href="https://www.cs.csi.cuny.edu/content/overtally.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Waitlist and Overtally Policy PDF (opens in new tab)"
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.5, delay: 0.3 }}
-                                whileHover={{ scale: 1.02, y: -4 }}
-                                whileTap={{ scale: 0.98 }}
-                                className="group relative bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/20 hover:border-white/30 transition-all duration-300 overflow-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700"
-                            >
-                                {/* Background gradient on hover */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-                                <div className="relative z-10 flex items-start gap-4">
-                                    <div className="p-3 bg-white/20 rounded-xl group-hover:bg-white/30 transition-colors shrink-0">
-                                        <FileText size={24} className="text-white" aria-hidden="true" />
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <h3 className="font-bold text-xl mb-2 group-hover:text-blue-100 transition-colors">
-                                            Waitlist and Overtally Policy
-                                        </h3>
-                                        <p className="text-lg text-blue-100 mb-3">
-                                            Review the department's policy for waitlists and course overtally requests
-                                        </p>
-                                        <div className="flex items-center gap-2 text-lg font-medium text-white/90 group-hover:text-white transition-colors">
-                                            <span>View Policy</span>
-                                            <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                                        </div>
-                                    </div>
-                                    <ArrowRight size={20} className="text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" aria-hidden="true" />
-                                </div>
-                            </motion.a>
-                        </div>
-                    </motion.div>
+                    <ul className="grid gap-3 md:grid-cols-2">
+                        {courseResources.map(({ title, description, href, icon: Icon }) => (
+                            <li key={href}>
+                                <ExternalLink
+                                    href={href}
+                                    className="group flex h-full items-center gap-4 rounded-xl bg-white px-5 py-4 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                                >
+                                    <span className="shrink-0 rounded-lg bg-[#8AC2EB]/25 p-2.5 text-[#0369A1]">
+                                        <Icon size={22} aria-hidden="true" />
+                                    </span>
+                                    <span className="min-w-0 flex-1">
+                                        <span className="block font-bold text-slate-900 transition-colors group-hover:text-[#0369A1]">
+                                            {title}
+                                        </span>
+                                        <span className="block text-sm text-slate-600">{description}</span>
+                                    </span>
+                                    <ArrowUpRight
+                                        size={18}
+                                        aria-hidden="true"
+                                        className="shrink-0 text-slate-400 transition-colors group-hover:text-[#0369A1]"
+                                    />
+                                </ExternalLink>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
 
             {/* --- Sticky Header Section --- */}
-            <div className={`sticky top-4 z-40 bg-white/90 backdrop-blur-xl transition-all duration-300 border-b border-slate-200 ${isScrolled ? 'shadow-sm py-4' : 'py-6'}`}>
+            {/* Sticks just below the fixed navbar: --nav-h is the navbar height (set in navbar-edu.tsx); the navbar is 8px shorter once scrolled */}
+            <div className={`sticky top-[calc(var(--nav-h,64px)-8px)] z-40 bg-white/90 backdrop-blur-xl transition-all duration-300 border-b border-slate-200 ${isScrolled ? 'shadow-sm py-4' : 'py-6'}`}>
                 <div className="max-w-[1600px] mx-auto px-6">
 
                     <div className="flex flex-col gap-5">
@@ -330,37 +284,43 @@ function CoursesPageContent() {
                             </div>
                         </div>
 
-                        {/* Bottom Row: Dynamic Sub-Filters (Level/Dept) */}
-                        {/* Now always visible or animated, showing relevant pills */}
-                        {mainFilter !== 'student project' && (
-                            <motion.div
-                                layout
-                                className="overflow-x-auto pb-1 no-scrollbar"
-                            >
-                                <div className="flex flex-nowrap items-center gap-3">
-                                    <span className="text-xs font-extrabold text-slate-400 uppercase tracking-widest mr-2 flex items-center gap-1 shrink-0 py-1">
-                                        <Filter size={12} aria-hidden="true" /> Section:
-                                    </span>
+                        {/* Bottom Row: Dynamic Sub-Filters (Level/Dept) on the left, color key on the right */}
+                        <motion.div
+                            layout
+                            className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+                        >
+                            {mainFilter !== 'student project' && (
+                                <div className="min-w-0 overflow-x-auto pb-1 no-scrollbar">
+                                    <div className="flex flex-nowrap items-center gap-3">
+                                        <span className="text-xs font-extrabold text-slate-400 uppercase tracking-widest mr-2 flex items-center gap-1 shrink-0 py-1">
+                                            <Filter size={12} aria-hidden="true" /> Section:
+                                        </span>
 
-                                    <FilterPill
-                                        label="View All"
-                                        isActive={subFilter === 'all'}
-                                        onClick={() => setSubFilter('all')}
-                                    />
-
-                                    <div className="w-px h-6 bg-slate-200 mx-1 shrink-0"></div>
-
-                                    {getSubFilters().map((lvl) => (
                                         <FilterPill
-                                            key={lvl}
-                                            label={lvl === 'ISI' ? 'ISI Dept' : lvl === 'PhD' ? 'PhD' : `${lvl} Level`}
-                                            isActive={subFilter === lvl}
-                                            onClick={() => setSubFilter(lvl)}
+                                            label="View All"
+                                            isActive={subFilter === 'all'}
+                                            onClick={() => setSubFilter('all')}
                                         />
-                                    ))}
+
+                                        <div className="w-px h-6 bg-slate-200 mx-1 shrink-0"></div>
+
+                                        {getSubFilters().map((lvl) => (
+                                            <FilterPill
+                                                key={lvl}
+                                                label={lvl === 'ISI' ? 'ISI Courses' : `${lvl} Level`}
+                                                isActive={subFilter === lvl}
+                                                onClick={() => setSubFilter(lvl)}
+                                            />
+                                        ))}
+                                    </div>
                                 </div>
-                            </motion.div>
-                        )}
+                            )}
+
+                            {/* ml-auto keeps the key on the right when the Student Project tab hides the pills */}
+                            <div className="lg:ml-auto">
+                                <CourseLevelKey />
+                            </div>
+                        </motion.div>
                     </div>
                 </div>
             </div>
@@ -368,12 +328,20 @@ function CoursesPageContent() {
             {/* --- Course Grid Section --- */}
             <div className="max-w-[1600px] mx-auto px-6 py-12">
 
+                {/* Explains the Student Project tab (only shown while that tab is selected) */}
+                {mainFilter === 'student project' && (
+                    <div className="mx-auto mb-8 max-w-3xl rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+                        <h2 className="mb-1.5 text-xl font-bold text-slate-900">Student Projects</h2>
+                        <p className="text-base leading-relaxed text-slate-700">
+                            Students build projects in many of our courses. Select a course below to see a
+                            showcase of projects made in that course. The project list opens on a separate website.
+                        </p>
+                    </div>
+                )}
+
                 {/* Results Header */}
                 <div className="mb-8 flex items-center justify-between">
                     <div className="flex items-center gap-2" aria-live="polite" aria-atomic="true" id="search-results-count">
-                        <div className="p-2 bg-white border border-slate-200 rounded-lg text-slate-600 shadow-sm">
-                            <Hash size={18} aria-hidden="true" />
-                        </div>
                         <span className="font-bold text-slate-700">
                             {filteredCourses.length}
                             <span className="font-normal text-slate-500 ml-1">courses available</span>
@@ -384,7 +352,7 @@ function CoursesPageContent() {
                 {filteredCourses.length > 0 ? (
                     <motion.div
                         layout
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-12"
+                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6"
                     >
                         <AnimatePresence mode='popLayout'>
                             {filteredCourses.map((course) => (
