@@ -18,7 +18,7 @@ export const level200Courses: Course[] = [
   { code: "CSC 220", title: "Computer Organization", level: "200", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626651" },
   { code: "CSC 221", title: "Networking and Security", level: "200", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1545761" },
   { code: "CSC 223", title: "Cybersecurity Fundamentals", level: "200", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626661" },
-  { code: "CSC 225", title: "Intro to Web Development and the Internet", level: "200", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626681",isStudentProject: true,projectHref: "https://cs.csi.cuny.edu/courses/CSC225/CSC225.html"  },
+  { code: "CSC 225", title: "Introduction to Web Development and the Internet", level: "200", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626681",isStudentProject: true,projectHref: "https://cs.csi.cuny.edu/courses/CSC225/CSC225.html"  },
   { code: "CSC 226", title: "Web Database Applications", level: "200", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626691" },
   { code: "CSC 227", title: "Introductory Computer Game Programming", level: "200", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626701" },
   { code: "CSC 228", title: "Discrete Mathematical Structures for Computer Science", level: "200", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626711" },
@@ -37,7 +37,7 @@ export const level300Courses: Course[] = [
   { code: "CSC 330", title: "Object-Oriented Software Design", level: "300", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626851" },
   { code: "CSC 332", title: "Operating Systems I", level: "300", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626871" },
   { code: "CSC 346", title: "Digital Systems Design", level: "300", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626921" },
-  { code: "CSC 347", title: "Digital Systems Design Laboratory", level: "300", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626931" },
+  { code: "CSC 347", title: "Digital Systems Laboratory", level: "300", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626931" },
   { code: "CSC 382", title: "Analysis of Algorithms", level: "300", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0626991" },
 ];
 
@@ -46,8 +46,8 @@ export const level400Courses: Course[] = [
   { code: "CSC 401", title: "Virtual and Augmented Reality", level: "400", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1572991" },
   { code: "CSC 412", title: "Machine Learning and Knowledge Discovery", level: "400", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1471021" },
   { code: "CSC 420", title: "Concepts of Programming Languages", level: "400", type: "undergraduate", href: "http://csicuny.smartcatalogiq.com/current/Undergraduate-Catalog/Courses/CSC-Computer-Science/400/CSC-420" },
-  { code: "CSC 421", title: "Internet Data Communications", level: "400", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0627051" },
-  { code: "CSC 424", title: "Advanced Database Management Systems", level: "400", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0627061" },
+  { code: "CSC 421", title: "Internet Data Communications and Security", level: "400", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0627051" },
+  { code: "CSC 424", title: "Advanced Database Systems", level: "400", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0627061" },
   { code: "CSC 425", title: "Shared Memory Parallel Computing", level: "400", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1371751" },
   { code: "CSC 426", title: "Applied Cryptography", level: "400", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1371611" },
   { code: "CSC 427", title: "Advanced Computer Game Programming", level: "400", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/0627071" },
@@ -76,7 +76,7 @@ export const isiCourses: Course[] = [
   { code: "ISI 334", title: "Business Intelligence and Analytics", level: "ISI", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1303291" },
   { code: "ISI 352", title: "Introduction to Systems Analysis", level: "ISI", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1303271" },
   { code: "ISI 364", title: "Enterprise Computing Strategies", level: "ISI", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1300961" },
-  { code: "ISI 374", title: "Information Systems Project Management", level: "ISI", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1301001" },
+  { code: "ISI 374", title: "Project Management", level: "ISI", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1301001" },
   { code: "ISI 490", title: "Project in Information Systems and Informatics", level: "ISI", type: "undergraduate", href: "https://csi-undergraduate.catalog.cuny.edu/courses/1301011" },
 ];
 

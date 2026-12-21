@@ -10,6 +10,9 @@ import { cn } from '@/lib/utils';
 // Seconds each story stays on screen before the slideshow moves on
 const SLIDE_SECONDS = 7;
 
+// Headlines longer than this many characters use smaller text, so the full title fits on phones
+const LONG_TITLE = 120;
+
 const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
 
 // Wraps a slide in the right kind of link: next/link for pages on this site, <a> for other sites
@@ -144,7 +147,14 @@ export default function NewsSlideshow({
                   </span>
                 </div>
 
-                <Heading className="line-clamp-3 font-serif text-2xl font-bold leading-[1.1] tracking-tight text-balance underline-offset-[5px] group-hover/slide:underline group-focus-visible/slide:underline group-focus-visible/slide:decoration-[3px] sm:text-3xl lg:text-4xl">
+                <Heading
+                  className={cn(
+                    'font-serif font-bold tracking-tight text-balance underline-offset-[5px] group-hover/slide:underline group-focus-visible/slide:underline group-focus-visible/slide:decoration-[3px]',
+                    item.title.length > LONG_TITLE ? 'text-lg sm:text-2xl lg:text-3xl' : 'text-2xl sm:text-3xl lg:text-4xl',
+                    // Last, because cn() drops a line height that comes before a text size
+                    'leading-[1.1] sm:leading-[1.1] lg:leading-[1.1]'
+                  )}
+                >
                   {item.title}
                 </Heading>
 

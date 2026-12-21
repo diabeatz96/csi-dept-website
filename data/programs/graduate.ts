@@ -98,7 +98,7 @@ export const graduateSpecializations: GraduateSpecialization[] = [
     courses: [
       { code: "CSC 706", title: "Computer Graphics" },
       { code: "CSC 725", title: "Computer Vision" },
-      { code: "CSC 731", title: "Artificial Intelligence and Knowledge Engineering" },
+      { code: "CSC 731", title: "Artificial Intelligence" },
       { code: "CSC 732", title: "Neural Networks and Pattern Recognition" },
       { code: "CSC 733", title: "Natural Language Processing" },
       { code: "CSC 735", title: "Machine Learning and Data Mining" },

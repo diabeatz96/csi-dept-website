@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Course Catalog - CSI Computer Science',
+    title: 'Course Catalog',
     description: 'Browse undergraduate and graduate computer science courses at the College of Staten Island. Search by course code, name, or level.',
 };
 

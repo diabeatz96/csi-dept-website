@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Undergraduate Programs - CSI Computer Science',
+    title: 'Undergraduate Programs',
     description: 'Explore ABET-accredited undergraduate computer science programs at CUNY College of Staten Island. Offering BS in Computer Science, AAS in Computer Technology, BS in Information Systems and Informatics, specializations in game development, cybersecurity, and data science, plus minors and career resources.',
 };
 

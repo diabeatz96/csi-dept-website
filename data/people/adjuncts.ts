@@ -22,7 +22,7 @@ export const adjunctFaculty: AdjunctFaculty[] = sortByName([
   { name: "Kailie Yuan" },
   { name: "Jia Lu" },
   { name: "Joseph Tooker" },
-  { name: "Kostandy Adam" },
+  { name: "Adam Kostandy" },
 ]);
 
 // Helper to get just the names as strings (for backward compatibility)

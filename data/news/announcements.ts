@@ -63,19 +63,18 @@ export const newsData: Record<string, NewsItem[]> = {
     },
     {
       id: "24-1",
-      title: "NSF REU Grant: Computational Methods in High Performance Computing",
+      title: "Congratulations to Prof. Louis Petingi for receiving the NSF REU grant on Computational Methods in High Performance Computing and Their Applications to Computational Sciences!",
       category: "Grant",
       date: "January 2024",
       image:
         "https://images.unsplash.com/photo-1507413245164-6160d8298b31?q=80&w=2670&auto=format&fit=crop",
       author: "Prof. Louis Petingi",
-      link: "https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=5517",
     },
   ],
   "2023": [
     {
       id: "23-1",
-      title: "Receipient of the Google CyberNYC Grant",
+      title: "Congratulations to Prof. Xiaowen Zhang for receiving the Google CyberNYC grant!",
       category: "Grant",
       date: "July 2023",
       image:
@@ -85,29 +84,22 @@ export const newsData: Record<string, NewsItem[]> = {
     },
     {
       id: "23-2",
-      title: "Best Presentation Award at LaGuardia CRSP Symposium",
+      title: "Congratulations to our BS student Maxim Voyevoda for receiving the Best Presentation Award at the LaGuardia CRSP Symposium! Maxim's project was mentored by Prof. Sos Agaian.",
       category: "Award",
       date: "May 2023",
       image:
-        "https://images.unsplash.com/photo-1596495578065-6e0763fa1178?q=80&w=2670&auto=format&fit=crop",
+        "/news/Voyedova-CRSP.jpg",
       author: "Student Maxim Voyevoda",
+      link: "https://csitoday.com/2023/06/csi-student-maxim-voyevoda-wins-best-presentation-award-at-2023-crsp-symposium-at-laguardia-community-college/",
     },
     {
       id: "23-3",
-      title: "Dolphin Award for Outstanding Teaching",
+      title: "Congratulations to Professor Sarah Zelikovitz for receiving the Dolphin Award for Outstanding Teaching!!!",
       category: "Award",
       date: "May 2023",
       image:
         "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2670&auto=format&fit=crop",
       author: "Prof. Sarah Zelikovitz",
-    },
-    {
-      id: "ttp-ceremony",
-      title: "TTP Post-Internship Ceremony",
-      category: "Student Spotlight",
-      date: "2023",
-      image: "/cunycsicampus.png",
-      link: "https://drive.google.com/file/d/1pntPW1g2SsdO6T2N6rOILKzFJ6NzxmEB/view",
     },
   ],
   "2022": [
@@ -166,26 +158,25 @@ export const newsData: Record<string, NewsItem[]> = {
     },
     {
       id: "megan-mcnamee",
-      title: "Grad Megan Mcnamee Lands Pair Of Internships In Gaming",
+      title: "Grad Megan McNamee Lands Pair Of Internships In Gaming",
       category: "Student Spotlight",
       date: "March 2022",
       image: "/news/MeganMcNamee.jpeg",
-      author: "Megan Mcnamee",
+      author: "Megan McNamee",
       link: "https://csitoday.com/2022/03/computer-science-grad-megan-mcnamee-lands-pair-of-internships-in-gaming/",
     },
     {
       id: "22-1",
-      title: "Best Paper Award: 2022 Intl Conference on Systems Biology",
+      title: "Congratulations to Prof. Louis Petingi for receiving the best paper award of the 2022 International Conference of Systems Biology and Bioengineering, London, July 2022",
       category: "Award",
       date: "September 2022",
       image:
         "https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=2670&auto=format&fit=crop",
       author: "Prof. Louis Petingi",
-      link: "https://www.ae-info.org",
     },
     {
       id: "22-2",
-      title: "Elected as Academia Europaea (AE) Member",
+      title: "Congratulations to Prof S. Agaian for being elected as a new Academia Europaea (AE) member!!!",
       category: "Award",
       date: "July 2022",
       image:
@@ -195,19 +186,19 @@ export const newsData: Record<string, NewsItem[]> = {
     },
     {
       id: "22-3",
-      title: "Top 300 Scholar in Regeneron Science Talent Search",
+      title: "Prof. Agaian has been mentoring high school students' research and one of his students Samuel Iskhakov recently was named a top 300 Scholar in the 81st Regeneron Science Talent Search (STS) — the nation’s oldest and most prestigious science and mathematics competition for high school seniors.",
       category: "Research",
       date: "January 2022",
       image:
         "https://images.unsplash.com/photo-1564325724739-bae0bd08762c?q=80&w=2670&auto=format&fit=crop",
       author: "Samuel Iskhakov (Mentee)",
-      link: "https://www.societyforscience.org/regeneron-sts/",
+      link: "https://www.societyforscience.org/regeneron-sts/2022-scholars/?utm_source=&utm_medium=&utm_campaign=",
     },
   ],
   "2021": [
     {
       id: "21-1",
-      title: "Elected Fellow of Asia-Pacific Artificial Intelligence Association",
+      title: "Congratulations to Prof S. Agaian for being elected as a Fellow of Asia-Pacific Artificial Intelligence Association (AAIA)!!!",
       category: "Award",
       date: "October 2021",
       image:
@@ -250,16 +241,6 @@ export const newsData: Record<string, NewsItem[]> = {
       image: "/cunycsicampus.png",
       author: "Mohammed Othman & Ramiz Faragalla",
       link: "https://developforgood.substack.com/p/develop-for-good-newsletter-july",
-    },
-    {
-      id: "omar-barragan",
-      title:
-        "Omar Barragan CS Graduate Featured in NY Jobs CEO Council Annual Report",
-      category: "Student Spotlight",
-      date: "2021",
-      image: "/csi-graduation.jpg",
-      author: "Omar Barragan",
-      link: "https://nyjobsceocouncil.org/annual-report-2021/",
     },
   ],
   "2019": [

@@ -34,7 +34,7 @@ export const undergradSpecializations: UndergradSpecialization[] = [
     image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=2670&auto=format&fit=crop",
     required: [
       { code: "CSC 223", title: "Cybersecurity Fundamentals" },
-      { code: "CSC 421", title: "Internet Data Communications" },
+      { code: "CSC 421", title: "Internet Data Communications and Security" },
     ],
     oneOf: [
       { code: "CSC 435", title: "Advanced Data Communications" },

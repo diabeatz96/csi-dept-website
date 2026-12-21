@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Graduate Programs - CSI Computer Science',
+    title: 'Graduate Programs',
     description: 'Advance your career with graduate computer science programs at CSI. Master\'s degree, PhD program, and specialization tracks.',
 };
 

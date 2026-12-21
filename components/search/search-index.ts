@@ -1,5 +1,5 @@
 import Fuse from 'fuse.js';
-import { faculty, allStaff, emeritusFaculty, adjunctFaculty } from '@/data/people';
+import { faculty, allStaff } from '@/data/people';
 import { allCourses } from '@/data/courses';
 import {
   undergraduatePrograms,
@@ -94,36 +94,8 @@ export function buildSearchIndex(): SearchableItem[] {
     });
   });
 
-  // === PEOPLE: Emeritus ===
-  emeritusFaculty.forEach((person, index) => {
-    // Generate ID from name since emeritus don't have id field
-    const generatedId = person.name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
-    items.push({
-      id: `emeritus-${generatedId}-${index}`,
-      title: person.name,
-      subtitle: 'Emeritus Faculty',
-      category: 'people',
-      href: '/people#professors',
-      iconName: 'UserCheck',
-      keywords: [],
-    });
-  });
-
-  // === PEOPLE: Adjuncts ===
-  adjunctFaculty.forEach((person, index) => {
-    // Generate ID from name since adjuncts don't have id field
-    const generatedId = person.name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
-    items.push({
-      id: `adjunct-${generatedId}-${index}`,
-      title: person.name,
-      subtitle: 'Adjunct Faculty',
-      description: person.email,
-      category: 'people',
-      href: '/people#professors',
-      iconName: 'User',
-      keywords: person.email ? [person.email] : [],
-    });
-  });
+  // Emeritus and adjunct faculty are left out on purpose: the lists change often, so the
+  // site doesn't show them. Their data stays in data/people/.
 
   // === COURSES ===
   allCourses.forEach(course => {

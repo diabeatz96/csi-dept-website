@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Student Resources - CSI Computer Science',
+    title: 'Student Resources',
     description: 'Access academic resources, tutoring, advisement, and support services for computer science students at CSI.',
 };
 

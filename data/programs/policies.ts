@@ -31,7 +31,7 @@ export const doubleCountingPolicy = {
 
 export const abetAccreditation = {
   href: "https://www.abet.org",
-  address: ["111 Market Place, Suite 1050", "Baltimore, Maryland 21202-4012", "Telephone: (410) 347-7700"],
+  address: ["415 North Charles Street", "Baltimore, Maryland 21201", "Telephone: (410) 347-7700"],
   objectivesIntro: "A few years after graduation, graduates will:",
   objectives: [
     "Hold responsible positions in computing related fields and/or be pursuing an advanced computing related degree",
