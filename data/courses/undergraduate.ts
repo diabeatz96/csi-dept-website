@@ -88,17 +88,3 @@ export const undergraduateCourses: Course[] = [
   ...level400Courses,
   ...isiCourses,
 ];
-
-// Helper functions
-export const getCoursesByLevel = (level: string): Course[] => {
-  return undergraduateCourses.filter((c) => c.level === level);
-};
-
-export const searchUndergraduateCourses = (query: string): Course[] => {
-  const lowerQuery = query.toLowerCase();
-  return undergraduateCourses.filter(
-    (c) =>
-      c.code.toLowerCase().includes(lowerQuery) ||
-      c.title.toLowerCase().includes(lowerQuery)
-  );
-};

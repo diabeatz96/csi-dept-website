@@ -211,7 +211,7 @@ export const newsData: Record<string, NewsItem[]> = {
       title: "CSI Today Article: Research on COVID-19",
       category: "Research",
       date: "February 2021",
-      image: "/cunycsicampus.png",
+      image: "/cunycsicampus.jpg",
       author: "Prof. Sos Agaian",
       link: "https://csitoday.com/2021/02/distinguished-professor-agaian-leading-international-team-working-remotely-to-combat-covid-19/",
     },
@@ -238,7 +238,7 @@ export const newsData: Record<string, NewsItem[]> = {
         "CS Students Mohammed Othman & Ramiz Faragalla Highlighted in Develop for Good Newsletter",
       category: "Student Spotlight",
       date: "July 2021",
-      image: "/cunycsicampus.png",
+      image: "/cunycsicampus.jpg",
       author: "Mohammed Othman & Ramiz Faragalla",
       link: "https://developforgood.substack.com/p/develop-for-good-newsletter-july",
     },
@@ -255,27 +255,10 @@ export const newsData: Record<string, NewsItem[]> = {
   ],
 };
 
-// Available years for filtering
-export const newsYears: string[] = ["2026", "2024", "2023", "2022", "2021", "2019"];
-
 
 // Helper functions
-export const getNewsByYear = (year: string): NewsItem[] => {
-  return newsData[year] || [];
-};
-
-export const getNewsByCategory = (category: NewsCategory): NewsItem[] => {
-  return Object.values(newsData)
-    .flat()
-    .filter((item) => item.category === category);
-};
-
 export const getAllNews = (): NewsItem[] => {
   return Object.values(newsData).flat();
-};
-
-export const getFeaturedNews = (): NewsItem[] => {
-  return getAllNews().filter((item) => item.link);
 };
 
 const MONTHS = [

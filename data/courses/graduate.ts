@@ -32,17 +32,3 @@ export const level700Courses: Course[] = [
 
 // All graduate courses combined
 export const graduateCourses: Course[] = [...level700Courses];
-
-// Helper functions
-export const getGraduateCoursesByLevel = (level: string): Course[] => {
-  return graduateCourses.filter((c) => c.level === level);
-};
-
-export const searchGraduateCourses = (query: string): Course[] => {
-  const lowerQuery = query.toLowerCase();
-  return graduateCourses.filter(
-    (c) =>
-      c.code.toLowerCase().includes(lowerQuery) ||
-      c.title.toLowerCase().includes(lowerQuery)
-  );
-};

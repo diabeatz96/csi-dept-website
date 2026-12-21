@@ -49,14 +49,3 @@ export const technicalStaff: StaffMember[] = sortByName([
 
 // Combined staff list
 export const allStaff: StaffMember[] = [...officeStaff, ...technicalStaff];
-
-// Helper functions
-export const getStaffById = (id: string): StaffMember | undefined => {
-  return allStaff.find((s) => s.id === id);
-};
-
-export const getStaffByTitle = (title: string): StaffMember[] => {
-  return allStaff.filter((s) =>
-    s.title.toLowerCase().includes(title.toLowerCase())
-  );
-};

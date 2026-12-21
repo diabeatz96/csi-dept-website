@@ -158,24 +158,3 @@ export const studentResearchProjects: StudentResearchProject[] = [
     pdfPreview: "/student-research/bypassing-web-based-wireless-auth.png",
   },
 ];
-
-// Helper functions
-export const getStudentProjectById = (
-  id: number
-): StudentResearchProject | undefined => {
-  return studentResearchProjects.find((p) => p.id === id);
-};
-
-export const getStudentProjectsByCategory = (
-  category: string
-): StudentResearchProject[] => {
-  return studentResearchProjects.filter((p) =>
-    p.category.toLowerCase().includes(category.toLowerCase())
-  );
-};
-
-export const getStudentProjectsBySize = (
-  size: CardSize
-): StudentResearchProject[] => {
-  return studentResearchProjects.filter((p) => p.size === size);
-};

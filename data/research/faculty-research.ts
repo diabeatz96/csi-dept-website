@@ -149,27 +149,3 @@ export const facultyResearchAreas: FacultyResearchArea[] = [
     profile: "https://www.cs.csi.cuny.edu/~zhangz/",
   },
 ];
-
-// Filter categories for the UI
-export const researchFilters: string[] = [
-  "All",
-  "AI",
-  "Networks",
-  "Security",
-  "Imaging",
-  "HPC",
-  "Theory",
-];
-
-// Helper functions
-export const getFacultyResearchById = (
-  id: string
-): FacultyResearchArea | undefined => {
-  return facultyResearchAreas.find((f) => f.id === id);
-};
-
-export const getFacultyResearchByCategory = (
-  category: ResearchCategory
-): FacultyResearchArea[] => {
-  return facultyResearchAreas.filter((f) => f.category === category);
-};

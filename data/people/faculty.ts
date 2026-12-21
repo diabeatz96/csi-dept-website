@@ -155,13 +155,3 @@ export const faculty: FacultyMember[] = sortByLastName([
 export const getFacultyById = (id: string): FacultyMember | undefined => {
   return faculty.find((f) => f.id === id);
 };
-
-export const getFacultyByTitle = (title: string): FacultyMember[] => {
-  return faculty.filter((f) =>
-    f.title.toLowerCase().includes(title.toLowerCase())
-  );
-};
-
-export const getChairperson = (): FacultyMember | undefined => {
-  return faculty.find((f) => f.title.toLowerCase().includes("chairperson"));
-};
