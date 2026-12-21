@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
 import { Search, Filter, BookOpen, X, Calendar, Map as MapIcon, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
@@ -41,6 +41,21 @@ const levelKey = [
     { label: 'Undergraduate', range: '100–400' },
     { label: 'Graduate', range: '700' },
 ];
+
+// The tabs above the course grid. `as const` keeps the exact strings, so MainFilter below
+// is the type 'all' | 'undergraduate' | 'graduate' | 'student project'.
+const mainFilters = ['all', 'undergraduate', 'graduate', 'student project'] as const;
+type MainFilter = (typeof mainFilters)[number];
+
+// Which level pills each tab shows
+const undergradLevels = ['100', '200', '300', '400', 'ISI'];
+const gradLevels = ['700'];
+const levelsByFilter: Record<MainFilter, string[]> = {
+    'all': [...undergradLevels, ...gradLevels],
+    'undergraduate': undergradLevels,
+    'graduate': gradLevels,
+    'student project': [], // This tab hides the pills
+};
 
 // --- Components ---
 
@@ -113,22 +128,27 @@ function CoursesPageContent() {
 
     // Read filter from URL parameter
     const filterParam = searchParams.get('filter');
-    const initialFilter = (filterParam === 'undergraduate' || filterParam === 'graduate')
-        ? filterParam as 'all' | 'undergraduate' | 'graduate'
-        : 'all';
+    const urlFilter = (filterParam === 'undergraduate' || filterParam === 'graduate') ? filterParam : null;
 
     // State
-    const [mainFilter, setMainFilter] = useState<'all' | 'undergraduate' | 'graduate' | 'student project'>(initialFilter);
+    const [mainFilter, setMainFilter] = useState<MainFilter>(urlFilter ?? 'all');
     const [subFilter, setSubFilter] = useState<string>('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [isScrolled, setIsScrolled] = useState(false);
 
-    // Update filter when URL parameter changes
-    useEffect(() => {
-        if (filterParam === 'undergraduate' || filterParam === 'graduate') {
-            setMainFilter(filterParam as 'all' | 'undergraduate' | 'graduate');
-        }
-    }, [filterParam]);
+    // Switch tabs, and clear the level pill if the new tab doesn't show it
+    const selectMainFilter = (filter: MainFilter) => {
+        setMainFilter(filter);
+        if (!levelsByFilter[filter].includes(subFilter)) setSubFilter('all');
+    };
+
+    // Switch tabs when the URL's ?filter= changes while the page is open. Comparing with the
+    // previous value during render is React's recommended alternative to setting state in an effect.
+    const [prevUrlFilter, setPrevUrlFilter] = useState(urlFilter);
+    if (urlFilter !== prevUrlFilter) {
+        setPrevUrlFilter(urlFilter);
+        if (urlFilter) selectMainFilter(urlFilter);
+    }
 
     // Handle Scroll for Sticky Shadow
     useEffect(() => {
@@ -136,13 +156,6 @@ function CoursesPageContent() {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    // Reset subfilter only if the new main category doesn't contain the current subfilter
-    // (Logic simplified: We now show all filters in "All", so resetting is less aggressive)
-    useEffect(() => {
-        if (mainFilter === 'undergraduate' && subFilter === '700') setSubFilter('all');
-        if (mainFilter === 'graduate' && ['100', '200', '300', '400', 'ISI'].includes(subFilter)) setSubFilter('all');
-    }, [mainFilter]);
 
     // Filter Logic
     const filteredCourses = useMemo(() => {
@@ -167,18 +180,6 @@ function CoursesPageContent() {
             return true;
         });
     }, [mainFilter, subFilter, searchQuery]);
-
-    // Determine visible sub-filters based on main selection
-    const getSubFilters = () => {
-        const undergradFilters = ['100', '200', '300', '400', 'ISI'];
-        const gradFilters = ['700'];
-
-        if (mainFilter === 'undergraduate') return undergradFilters;
-        if (mainFilter === 'graduate') return gradFilters;
-
-        // If "All" is selected, show EVERYTHING merged
-        return [...undergradFilters, ...gradFilters];
-    };
 
     return (
         <div className="min-h-screen bg-slate-50/50 font-sans text-slate-900 ">
@@ -238,10 +239,10 @@ function CoursesPageContent() {
                         
                                 {/* Main Filter Tabs */}
                                 <div className="flex p-1.5 bg-slate-100 rounded-xl w-fit border border-slate-200" role="group" aria-label="Filter courses by program type">
-                                    {['all', 'undergraduate', 'graduate','student project'].map((filter) => (
+                                    {mainFilters.map((filter) => (
                                         <button
                                             key={filter}
-                                            onClick={() => setMainFilter(filter as any)}
+                                            onClick={() => selectMainFilter(filter)}
                                             aria-pressed={mainFilter === filter}
                                             className={`px-5 py-2 rounded-lg text-medium font-bold capitalize transition-all duration-300 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${mainFilter === filter
                                                 ? 'bg-white text-slate-900 shadow-sm ring-1 ring-black/5'
@@ -304,7 +305,7 @@ function CoursesPageContent() {
 
                                         <div className="w-px h-6 bg-slate-200 mx-1 shrink-0"></div>
 
-                                        {getSubFilters().map((lvl) => (
+                                        {levelsByFilter[mainFilter].map((lvl) => (
                                             <FilterPill
                                                 key={lvl}
                                                 label={lvl === 'ISI' ? 'ISI Courses' : `${lvl} Level`}
@@ -375,7 +376,7 @@ function CoursesPageContent() {
                         </div>
                         <h3 className="text-2xl font-bold text-slate-900 mb-2">No courses found</h3>
                         <p className="text-slate-500 max-w-md mx-auto">
-                            We couldn't find any courses matching "{searchQuery}" in the {subFilter === 'all' ? 'current catalog' : `${subFilter} section`}.
+                            We couldn&apos;t find any courses matching &ldquo;{searchQuery}&rdquo; in the {subFilter === 'all' ? 'current catalog' : `${subFilter} section`}.
                         </p>
                         <button
                             onClick={() => { setSearchQuery(''); setSubFilter('all'); setMainFilter('all'); }}

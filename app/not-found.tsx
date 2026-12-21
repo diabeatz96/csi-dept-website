@@ -54,7 +54,7 @@ export default function NotFound() {
                         transition={{ duration: 0.6, delay: 0.5 }}
                         className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto"
                     >
-                        The page you're looking for doesn't exist or has been moved. Let's get you back on track.
+                        The page you&apos;re looking for doesn&apos;t exist or has been moved. Let&apos;s get you back on track.
                     </motion.p>
 
                     {/* Home Button */}

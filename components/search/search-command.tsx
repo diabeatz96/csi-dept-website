@@ -58,11 +58,6 @@ const iconMap: Record<string, React.ElementType> = {
   Search,
 };
 
-// Get icon component by name
-function getIcon(iconName: string): React.ElementType {
-  return iconMap[iconName] || FileText;
-}
-
 interface SearchResultItemProps {
   item: SearchableItem;
   isSelected: boolean;
@@ -70,7 +65,7 @@ interface SearchResultItemProps {
 }
 
 function SearchResultItem({ item, isSelected, onClick }: SearchResultItemProps) {
-  const IconComponent = getIcon(item.iconName);
+  const IconComponent = iconMap[item.iconName] ?? FileText;
 
   return (
     <button
@@ -120,7 +115,7 @@ interface CategoryHeaderProps {
 
 function CategoryHeader({ category, count }: CategoryHeaderProps) {
   const config = categoryConfig[category];
-  const IconComponent = getIcon(config.iconName);
+  const IconComponent = iconMap[config.iconName] ?? FileText;
 
   return (
     <div className="sticky top-0 px-4 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-2">
@@ -236,11 +231,6 @@ export function SearchCommand() {
     }
   }, [isOpen]);
 
-  // Reset selected index when query changes
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
-
   // Scroll selected item into view
   useEffect(() => {
     if (resultsRef.current && flatResults.length > 0) {
@@ -267,7 +257,7 @@ export function SearchCommand() {
         initial: { opacity: 0, scale: 0.95 },
         animate: { opacity: 1, scale: 1 },
         exit: { opacity: 0, scale: 0.95 },
-        transition: { duration: 0.15, ease: [0.4, 0, 0.2, 1] },
+        transition: { duration: 0.15, ease: [0.4, 0, 0.2, 1] as const },
       };
 
   return (
@@ -301,7 +291,10 @@ export function SearchCommand() {
                   ref={inputRef}
                   type="text"
                   value={query}
-                  onChange={e => setQuery(e.target.value)}
+                  onChange={e => {
+                    setQuery(e.target.value);
+                    setSelectedIndex(0); // New results, so start from the first one again
+                  }}
                   placeholder="Search courses, faculty, programs..."
                   className="flex-1 text-base text-slate-900 placeholder:text-slate-400 bg-transparent outline-none"
                   aria-label="Search"

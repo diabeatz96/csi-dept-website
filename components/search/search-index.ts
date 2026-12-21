@@ -1,4 +1,4 @@
-import Fuse from 'fuse.js';
+import type { IFuseOptions } from 'fuse.js';
 import { faculty, allStaff } from '@/data/people';
 import { allCourses } from '@/data/courses';
 import {
@@ -47,7 +47,7 @@ export interface SearchableItem {
 }
 
 // Fuse.js configuration
-export const fuseOptions: Fuse.IFuseOptions<SearchableItem> = {
+export const fuseOptions: IFuseOptions<SearchableItem> = {
   keys: [
     { name: 'title', weight: 0.4 },
     { name: 'subtitle', weight: 0.25 },
